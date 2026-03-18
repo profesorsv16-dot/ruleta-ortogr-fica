@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ruleta Ortográfica</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+}
+
+h1 {
+  margin-top: 20px;
+}
+
+#ruleta {
+  margin: 30px auto;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 8px solid white;
+  position: relative;
+  overflow: hidden;
+  transition: transform 3s ease-out;
+}
+
+.seccion {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background: #ffcc00;
+  transform-origin: 100% 100%;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4081;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e73370;
+}
+
+#pregunta {
+  margin-top: 25px;
+  font-size: 22px;
+  background: rgba(0,0,0,0.3);
+  padding: 15px;
+  border-radius: 10px;
+  display: inline-block;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🎡 Ruleta Ortográfica</h1>
+
+<div id="ruleta"></div>
+
+<button onclick="girar()">Girar Ruleta</button>
+
+<div id="pregunta">¡Presiona girar!</div>
+
+<script>
+const preguntas = [
+"Di una palabra aguda sin tilde.",
+"Di una palabra grave con tilde y explica por qué.",
+"Di una palabra esdrújula.",
+"Transforma 'pueblo' en una palabra esdrújula.",
+"Menciona una palabra monosílaba con tilde.",
+"Clasifica la palabra 'camión'.",
+"Clasifica la palabra 'teléfono'.",
+"Haz una oración con una palabra aguda."
+];
+
+let ruleta = document.getElementById("ruleta");
+
+function girar() {
+  let randomIndex = Math.floor(Math.random() * preguntas.length);
+  let grados = 360 * 5 + (randomIndex * 45); // animación
+
+  ruleta.style.transform = "rotate(" + grados + "deg)";
+
+  setTimeout(() => {
+    document.getElementById("pregunta").innerText = preguntas[randomIndex];
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
